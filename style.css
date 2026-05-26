@@ -1,0 +1,78 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Microsoft JhengHei', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #2b2b2b;
+}
+
+#mappa-map {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 現代化毛玻璃資訊面板 */
+.info-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 320px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: rgba(20, 25, 35, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 16px;
+  color: rgb(255, 255, 255);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  pointer-events: none; /* 讓滑鼠可以穿透面板操作地圖 */
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* 隱藏捲軸但保留滾動功能 */
+.info-panel::-webkit-scrollbar {
+  display: none;
+}
+
+/* 面板內的文字與排版設定 */
+.info-panel h2 { margin: 0 0 10px 0; font-size: 22px; color: #fff; }
+.info-panel h3 { margin: 15px 0 10px 0; font-size: 18px; color: #ffd700; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 5px;}
+.time-info { font-size: 13px; color: #595a5a; margin-bottom: 15px; } 
+.time-info p { margin: 4px 0; }
+.avg-rain { font-size: 16px; font-weight: bold; }
+.highlight { color: #00e5ff; font-size: 20px; }
+
+/* 全市概況的網格排版 */
+.grid-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.grid-item.green { border-left: 4px solid #32cd32; }
+.grid-item.yellow { border-left: 4px solid #ffaa00; }
+.grid-item.red { border-left: 4px solid #ff4444; }
+
+/* 詳細測站列表 */
+.station-list { list-style: none; padding: 0; margin: 0; }
+.station-list li {
+  background: rgba(0, 0, 0, 0.3);
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+.station-list li::before {
+  content: "💧"; margin-right: 8px; font-size: 12px;
+}
